@@ -7,6 +7,7 @@ Reads main.py as text; never imports or runs the student's agent implementation.
 import argparse
 import ast
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -39,7 +40,8 @@ def read_settings(source):
         "REGION": r"[a-z]{2}(?:-[a-z]+)+-\d+",
     }
     for name, pattern in patterns.items():
-        value = settings.get(name)
+        value = os.getenv("AWS_REGION" if name == "REGION" else name) or settings.get(name)
+        settings[name] = value
         if not isinstance(value, str) or not re.fullmatch(pattern, value):
             raise ValueError(f"Set {name} to your resource's literal string value in main.py first.")
     return settings

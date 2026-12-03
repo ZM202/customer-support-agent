@@ -289,7 +289,6 @@ class MemoryHook(HookProvider):
 # to call this tool, so keep it clear and accurate.
 
 @tool
-@tool
 def search_knowledge_base(query: str) -> str:
     """
     Search the Amazon product catalog and support knowledge base.
